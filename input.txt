@@ -1,0 +1,9 @@
+a = 4
+b = 2
+c = a * b
+b = c
+if a > b
+    b = a + a
+else if a < b
+    a = 2
+return c
