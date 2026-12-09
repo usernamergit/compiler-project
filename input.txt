@@ -3,7 +3,9 @@ b = 2
 c = a * b
 b = c
 if a > b
-    b = a + a
+    c = a + a
 else if a < b
-    a = 2
+    c = 2
+else
+    c = 10
 return c

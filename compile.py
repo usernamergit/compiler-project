@@ -162,7 +162,8 @@ with open("input.txt", "r") as src:
         if 'return' in words:
             operand = words[1]
             thing = symbol_lookup(operand, operand)
-            output += f"    move eax, {thing[0]}\n"
+            output += f"    mov eax, {thing[0]}\n"
+            output += "\n"
             i += 1 
             continue
 
@@ -174,6 +175,6 @@ with open("input.txt", "r") as src:
     res = "".join(output)
     print(res)
     with open("project.s", "w") as file:
-        file.write(".intel_syntax noprefix\n.global main\n\n\n\"main\":\n    push rbp\n    mov rbp, rsp\n")
+        file.write(".intel_syntax noprefix\n.global main\n\n\nmain:\n    push rbp\n    mov rbp, rsp\n")
         file.write(res)
         file.write("    pop rbp\n    ret")
